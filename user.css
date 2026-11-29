@@ -1585,9 +1585,19 @@ main > div:has(> [data-testid="home-page"]) > div:first-child {
     padding-right: 32px !important;
 }
 
-/* The picked sub-filter ("Following") keeps 48px of left padding for the pill it used to tuck under */
-[class*="chip__inner--secondary"] {
+/* The sub-filter that appears after a picked tab ("Music" → "Following") keeps 48px of left padding
+   for the pill it used to tuck under; tabs don't overlap, so give it a normal tab's padding.
+   Library marks it --secondary; Home only by position, right after the selected chip. */
+[class*="chip__inner--secondary"],
+.Root__main-view div:has(> button > [class*="chip__inner--selected"]) + div [class*="legacy-chip__inner"]:not([class*="--selected"]) {
     padding-left: 12px !important;
+}
+
+/* Home's filter chips slide when one is picked; tabs don't animate on GitHub */
+.Root__main-view [class*="legacy-chip"] {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
 }
 
 /* ---------- Search result type tags ("Song", "Artist"…): GitHub labels ---------- */
