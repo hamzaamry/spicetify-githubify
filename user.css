@@ -2779,3 +2779,44 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     font-weight: 500 !important;
     line-height: 18px !important;
 }
+
+/* ---------- Account menu (avatar): 32px rows; "Your Updates" as a small section label ---------- */
+/* Hook: the menu holding the Settings link; the updates block is its last child; classes are hashed */
+
+#context-menu [role="menu"]:has(a[href="/preferences"]) > li > [data-row-size] {
+    height: 32px !important;
+    min-height: 32px !important;
+}
+
+#context-menu [role="menu"]:has(a[href="/preferences"]) > div:last-child {
+    height: auto !important;
+    padding: 6px 12px 8px !important; /* lines the text up with the items above */
+}
+
+#context-menu [role="menu"]:has(a[href="/preferences"]) > div:last-child > span {
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 20px !important;
+    color: var(--spice-subtext) !important;
+}
+
+#context-menu [role="menu"]:has(a[href="/preferences"]) > div:last-child > div {
+    height: auto !important;
+    padding: 0 !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 0 !important;
+}
+
+#context-menu [role="menu"]:has(a[href="/preferences"]) > div:last-child > div > svg {
+    display: none !important;
+}
+
+#context-menu [role="menu"]:has(a[href="/preferences"]) > div:last-child > div > span {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 18px !important;
+    color: var(--spice-subtext) !important;
+}
