@@ -147,6 +147,14 @@ body,
     background-color: var(--spice-main-elevated) !important;
 }
 
+/* Spotify fades this bar in over its own tall header's height; ours is shorter, so the title and
+   play button showed up over a see-through bar. Make it solid as soon as they appear (Spotify marks
+   that by adding a class after main-entityHeader-topbarContent; matched by the trailing space). */
+.main-topBar-container:has([class*="main-entityHeader-topbarContent "]) .main-topBar-background {
+    opacity: 1 !important;
+    border-bottom: var(--gh-border);
+}
+
 .main-entityHeader-container {
     background-color: var(--spice-main-elevated);
     border-bottom: var(--gh-border);
