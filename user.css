@@ -2114,3 +2114,35 @@ aside[aria-label="Connect to a device"] [data-testid="device-picker-troubleshoot
     outline: 2px solid var(--spice-accent) !important;
     outline-offset: -1px;
 }
+
+/* ---------- Your Library collapsed to the narrow strip (marked by its "Open Your Library" button) ---------- */
+
+/* "New": icon only */
+.main-yourLibraryX-library:has(button[aria-label="Open Your Library"]) button[aria-label="Create"] {
+    width: 32px !important;
+    padding: 0 !important;
+    justify-content: center;
+    margin-inline: auto;
+}
+
+.main-yourLibraryX-library:has(button[aria-label="Open Your Library"]) button[aria-label="Create"]::after {
+    content: none !important;
+}
+
+/* Items: drop the hidden text column so the cover sits centred in a square hover box */
+.main-yourLibraryX-library:has(button[aria-label="Open Your Library"]) [data-encore-id="listRow"] {
+    display: flex !important;
+    justify-content: center;
+    width: 48px !important;
+    min-width: 0 !important;
+    padding: 8px !important;
+    margin-inline: auto;
+}
+
+.main-yourLibraryX-library:has(button[aria-label="Open Your Library"]) [data-encore-id="listRow"] [class*="list-row__header"]:not([class*="header-side"]) {
+    display: none !important;
+}
+
+.main-yourLibraryX-library:has(button[aria-label="Open Your Library"]) [data-encore-id="listRow"] [class*="list-row__header-side"] {
+    margin: 0 !important;
+}
