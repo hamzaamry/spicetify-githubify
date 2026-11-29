@@ -1806,3 +1806,67 @@ aside[aria-label="Connect to a device"] [data-testid="device-picker-troubleshoot
     padding-inline: 12px !important;
     border-radius: 0 !important;
 }
+
+/* ---------- Confirm dialogs ("End the Jam?", "Remove from Your Library?"): GitHub dialog ---------- */
+
+[role="dialog"] > div:has(> h2 + p + div > button) {
+    background-color: var(--spice-main-elevated) !important;
+    border: var(--gh-border);
+    border-radius: 12px !important;
+    padding: 16px !important;
+    box-shadow: 0 0 0 1px var(--spice-shadow), 0 16px 32px rgba(1, 4, 9, 0.85);
+}
+
+[role="dialog"] > div:has(> h2 + p + div > button) > h2 {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 24px !important;
+    padding-bottom: 8px !important;
+}
+
+[role="dialog"] > div:has(> h2 + p + div > button) > p {
+    color: var(--spice-subtext) !important;
+    font-size: 14px !important;
+}
+
+[role="dialog"] > div:has(> h2 + p + div > button) > div:last-child {
+    display: flex !important;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* Cancel: grey button; confirm: green, or red when destructive */
+[role="dialog"] > div:has(> h2 + p + div > button) > div:last-child button,
+[role="dialog"] > div:has(> h2 + p + div > button) > div:last-child button > span {
+    height: 32px !important;
+    min-height: 32px !important;
+    min-block-size: 32px !important;
+    padding: 0 12px !important;
+    border-radius: var(--gh-radius) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    transform: none !important;
+}
+
+[role="dialog"] > div:has(> h2 + p + div > button) > div:last-child button[data-encore-id="buttonTertiary"] {
+    border: var(--gh-border) !important;
+    background-color: var(--spice-highlight) !important;
+    color: var(--spice-text) !important;
+}
+
+[role="dialog"] > div:has(> h2 + p + div > button) > div:last-child button[data-encore-id="buttonPrimary"] {
+    padding: 0 !important;
+}
+
+[role="dialog"] > div:has(> h2 + p + div > button) > div:last-child button[data-encore-id="buttonPrimary"] > span {
+    display: inline-flex !important;
+    align-items: center;
+    border: 1px solid rgba(240, 246, 252, 0.1);
+    background-color: var(--spice-button) !important;
+    color: var(--spice-button-text) !important;
+}
+
+[role="dialog"] > div:has(> h2 + p + div > button) > div:last-child button > span.encore-negative-set {
+    background-color: var(--spice-notification-error) !important;
+}
