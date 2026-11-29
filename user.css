@@ -160,15 +160,22 @@ body,
     border-bottom: var(--gh-border);
 }
 
-/* Spotify paints the playlist's color and a gradient in and under the header; keep it flat */
+/* Spotify paints the playlist's color and a gradient in and under the header; keep it flat.
+   Genre pages wrap the header in a div, so their band is one level further out */
 .main-entityHeader-container > div:not(.main-entityHeader-contentWrapper) {
     background-color: transparent !important;
     background-image: none !important;
 }
 
 .main-entityHeader-container + div[style*="background-color"],
-.main-entityHeader-container + div > div[style*="background-color"] {
+.main-entityHeader-container + div > div[style*="background-color"],
+div:has(> .main-entityHeader-container) + div > div[style*="background-color"] {
     background: var(--spice-main) !important;
+}
+
+/* Without the band, its 32px top padding left a hole under the header divider */
+div:has(> .main-entityHeader-container) + div > div[style*="background-color"] + .contentSpacing {
+    padding-top: 8px !important;
 }
 
 /* Compact header: small cover, smaller title, like a repo header */
