@@ -3024,3 +3024,89 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
 [data-testid="playlist-edit-details-save-button"]:hover > span {
     background-color: var(--spice-button-active) !important;
 }
+
+/* ---------- Lyrics as a code view: bordered file box, header bar, monospace lines with line numbers ---------- */
+/* Hook: the wrapper carrying Spotify's --lyrics-color-* variables; lines are div[dir=auto] in one container.
+   Line states (passed / current / upcoming) only have hashed classes, but Spotify colours them through
+   these variables, so recolouring the variables is enough: current line blue, others text. */
+/* ponytail: no tinted bar behind the current line (it would need a hashed class); the blue text marks it */
+
+[style*="--lyrics-color-active"] {
+    --lyrics-color-active: var(--spice-accent) !important;
+    --lyrics-color-inactive: var(--spice-text) !important;
+    --lyrics-color-passed: var(--spice-subtext) !important;
+    --lyrics-color-messaging: var(--spice-subtext) !important;
+    --lyrics-color-background: var(--spice-main) !important;
+    background: var(--spice-main) !important;
+}
+
+/* The album-colour background layer */
+[style*="--lyrics-color-active"] > div:empty {
+    display: none !important;
+}
+
+[style*="--lyrics-color-active"] div:has(> div[dir="auto"]) {
+    counter-reset: gh-lyric;
+    border: var(--gh-border);
+    border-radius: var(--gh-radius);
+    overflow: hidden;
+    padding: 0 0 8px !important;
+    margin-top: 24px !important;
+}
+
+/* Header bar, like the one over a file */
+[style*="--lyrics-color-active"] div:has(> div[dir="auto"])::before {
+    content: "Lyrics";
+    display: block;
+    margin-bottom: 8px;
+    padding: 8px 16px;
+    background-color: var(--spice-main-elevated);
+    border-bottom: var(--gh-border);
+    font: 600 14px/20px var(--gh-font);
+    color: var(--spice-text);
+}
+
+[style*="--lyrics-color-active"] div[dir="auto"] {
+    display: grid !important;
+    grid-template-columns: 48px 1fr;
+    margin: 0 !important;
+    padding: 0 16px 0 0 !important;
+    font: 400 13px/22px var(--gh-mono) !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+[style*="--lyrics-color-active"] div[dir="auto"] > div {
+    font: inherit !important;
+}
+
+[style*="--lyrics-color-active"] div[dir="auto"]::before {
+    counter-increment: gh-lyric;
+    content: counter(gh-lyric);
+    padding-right: 16px;
+    text-align: right;
+    color: var(--spice-subtext);
+}
+
+/* Instrumental breaks (empty lines) get no number */
+[style*="--lyrics-color-active"] div[dir="auto"]:has(> div:empty)::before {
+    counter-increment: none;
+    content: "";
+}
+
+/* "Lyrics provided by …": a muted footer row inside the box */
+[style*="--lyrics-color-active"] div:has(> div[dir="auto"]) > :not([dir]) {
+    display: block !important;
+    align-self: stretch !important;
+    width: auto !important;
+    margin: 8px 0 -8px !important;
+    padding: 8px 16px !important;
+    border-top: var(--gh-border);
+    font: 400 12px/18px var(--gh-font) !important;
+    color: var(--spice-subtext) !important;
+}
+
+[style*="--lyrics-color-active"] div:has(> div[dir="auto"]) > :not([dir]) * {
+    font: inherit !important;
+    color: inherit !important;
+}
