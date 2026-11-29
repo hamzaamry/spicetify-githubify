@@ -2820,3 +2820,54 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     line-height: 18px !important;
     color: var(--spice-subtext) !important;
 }
+
+/* ---------- Your Library tabs, scrolled: the ‹ › buttons sit beside the tabs, not on top of them ---------- */
+/* Spotify lays the round buttons over the row and fades the first 120px, which hid the picked tab.
+   The buttons go in line (the carousel wrapper becomes display: contents) as small square GitHub buttons.
+   Spotify shows them with a scroll-driven opacity animation; ours runs on the same timeline and range and
+   also grows the width from 0, so a button takes no room while the row can't scroll that way.
+   No !important on width/margin below: an animation can't override an !important declaration. */
+
+.main-yourLibraryX-filterArea .search-searchCategory-contentArea {
+    display: flex !important;
+    align-items: center;
+}
+
+.main-yourLibraryX-filterArea .search-searchCategory-carousel {
+    display: contents !important;
+}
+
+.main-yourLibraryX-filterArea .search-searchCategory-categoryGrid {
+    flex: 1 1 0%;
+    min-width: 0;
+    mask-image: linear-gradient(90deg, var(--start-gradient-color) 0%, black 24px), linear-gradient(90deg, black calc(100% - 24px), var(--end-gradient-color) 100%) !important;
+}
+
+.main-yourLibraryX-filterArea .search-searchCategory-carouselButton {
+    flex: none;
+    order: -1;
+    height: 24px !important;
+    overflow: hidden;
+    translate: none !important;
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-highlight) !important;
+    box-shadow: inset 0 0 0 1px var(--spice-border);
+    animation-name: gh-carousel-button !important;
+}
+
+.main-yourLibraryX-filterArea .search-searchCategory-carouselButton:hover {
+    background-color: var(--spice-highlight-elevated) !important;
+}
+
+.main-yourLibraryX-filterArea .search-searchCategory-carouselButton:last-child {
+    order: 1;
+}
+
+.main-yourLibraryX-filterArea .search-searchCategory-carouselButton > svg {
+    flex: none;
+}
+
+@keyframes gh-carousel-button {
+    0% { opacity: 0; width: 0; margin-inline: 0; pointer-events: none; }
+    100% { opacity: 1; width: 24px; margin-inline: 4px; pointer-events: auto; }
+}
