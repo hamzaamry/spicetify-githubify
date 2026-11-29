@@ -1879,3 +1879,14 @@ aside[aria-label="Connect to a device"] [data-testid="device-picker-troubleshoot
 [role="dialog"] > div:has(> h2 + p + div > button) > div:last-child button > span.encore-negative-set {
     background-color: var(--spice-notification-error) !important;
 }
+
+/* Home's sticky filter bar ("All / Music / Podcasts"): Spotify tints it with the artwork color once you
+   scroll. Use the page background with a divider instead, like GitHub's sticky headers (it still fades in). */
+.Root__main-view [style*="--background-base"]:has(+ .contentSpacing) {
+    background-color: var(--spice-main) !important;
+    border-bottom: var(--gh-border);
+}
+
+.Root__main-view [style*="--background-base"]:has(+ .contentSpacing)::after {
+    display: none !important;
+}
