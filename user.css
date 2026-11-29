@@ -3117,21 +3117,25 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     border-bottom: var(--gh-border);
 }
 
+/* Like GitHub's underline nav: the label gets the padding, so its hover box isn't tight around the text */
 .marketplace-tabBar-headerItemLink {
-    padding: 6px 8px 8px !important;
+    padding: 4px 0 8px !important;
     border-radius: 0 !important;
     background-color: transparent !important;
     color: var(--spice-text) !important;
 }
 
 .marketplace-tabBar-headerItemLink > span {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: var(--gh-radius);
     font-size: 14px !important;
     font-weight: 400 !important;
+    line-height: 20px !important;
 }
 
 .marketplace-tabBar-headerItemLink:hover > span {
     background-color: var(--spice-highlight);
-    border-radius: var(--gh-radius);
 }
 
 .marketplace-tabBar-headerItemLink.marketplace-tabBar-active {
