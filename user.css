@@ -2871,3 +2871,156 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     0% { opacity: 0; width: 0; margin-inline: 0; pointer-events: none; }
     100% { opacity: 1; width: 24px; margin-inline: 4px; pointer-events: auto; }
 }
+
+/* ---------- "Edit details" (playlist): GitHub dialog with a form (header bar, body, footer with buttons) ---------- */
+/* Hook: [data-testid=playlist-edit-details-modal] > header div + grid body; the body is a grid with named areas */
+
+[data-testid="playlist-edit-details-modal"] {
+    background-color: var(--spice-main-elevated) !important;
+    border: var(--gh-border);
+    border-radius: 12px !important;
+    box-shadow: 0 0 0 1px var(--spice-shadow), 0 16px 32px rgba(1, 4, 9, 0.85);
+    overflow: hidden;
+}
+
+[data-testid="playlist-edit-details-modal"] > div:first-child {
+    padding: 12px 16px !important;
+    border-bottom: var(--gh-border);
+    align-items: center;
+}
+
+[data-testid="playlist-edit-details-modal"] > div:first-child > h1 {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 20px !important;
+}
+
+[data-testid="playlist-edit-details-modal"] > div:first-child > button {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: var(--gh-radius) !important;
+    color: var(--spice-subtext) !important;
+}
+
+/* Body: the footer row (Make private … Save) goes last, under the notice, as in GitHub's dialogs */
+[data-testid="playlist-edit-details-modal"] > div:nth-child(2) {
+    padding: 16px 16px 0 !important;
+    grid-template-areas: "album-image title" "album-image description" "disclaimer disclaimer" "private save-button" !important;
+    grid-template-rows: auto 1fr auto auto !important;
+    row-gap: 12px !important;
+    column-gap: 16px !important;
+}
+
+[data-testid="playlist-edit-details-modal"] > div:nth-child(2) > div:not([class]) {
+    grid-area: private;
+}
+
+[data-testid="playlist-edit-details-modal"] > div:nth-child(2) > div:not([class]),
+[data-testid="playlist-edit-details-modal"] > div:nth-child(2) > div:has(> [data-testid="playlist-edit-details-save-button"]) {
+    align-self: center;
+    padding-bottom: 12px;
+}
+
+/* The notice ends the body; its border is the line above the footer */
+[data-testid="playlist-edit-details-modal"] > div:nth-child(2) > p {
+    margin: 0 -16px !important;
+    padding: 0 16px 12px !important;
+    border-bottom: var(--gh-border);
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 18px !important;
+    color: var(--spice-subtext) !important;
+}
+
+/* Cover: thin border, 6px corners */
+[data-testid="playlist-edit-details-modal"] .main-entityHeader-image {
+    border-radius: var(--gh-radius) !important;
+}
+
+[data-testid="playlist-edit-details-modal"] > div:nth-child(2) > div:has(.main-entityHeader-image) > .main-entityHeader-image {
+    background-color: var(--spice-main) !important;
+}
+
+/* Fields: label above, bordered input on the page colour */
+[data-testid="playlist-edit-details-modal"] label {
+    position: static !important;
+    display: block !important;
+    margin-bottom: 6px;
+    opacity: 1 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 20px !important;
+    color: var(--spice-text) !important;
+}
+
+[data-testid="playlist-edit-details-modal"] input[type="text"],
+[data-testid="playlist-edit-details-modal"] textarea {
+    background-color: var(--spice-main) !important;
+    border: var(--gh-border) !important;
+    border-radius: var(--gh-radius) !important;
+    font-size: 14px !important;
+    color: var(--spice-text) !important;
+}
+
+[data-testid="playlist-edit-details-modal"] input[type="text"] {
+    height: 32px !important;
+}
+
+/* Spotify sizes the textarea to the whole cell; with the label now above it, it has to be shorter */
+[data-testid="playlist-edit-details-modal"] textarea {
+    height: 96px !important;
+    padding: 6px 8px !important;
+}
+
+[data-testid="playlist-edit-details-modal"] input[type="text"]:focus,
+[data-testid="playlist-edit-details-modal"] textarea:focus {
+    border-color: var(--spice-accent) !important;
+    box-shadow: inset 0 0 0 1px var(--spice-accent) !important;
+    outline: none !important;
+}
+
+/* Description label is hidden until focus in Spotify; GitHub always shows it */
+[data-testid="playlist-edit-details-modal"] textarea::placeholder,
+[data-testid="playlist-edit-details-modal"] input::placeholder {
+    color: var(--spice-subtext) !important;
+}
+
+/* Make private: grey button; Save: green button */
+[data-testid="playlist-edit-details-modal"] button[data-encore-id="buttonSecondary"] {
+    height: 32px !important;
+    min-block-size: 32px !important;
+    padding: 0 12px !important;
+    gap: 6px;
+    border: var(--gh-border) !important;
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-highlight) !important;
+    color: var(--spice-text) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+}
+
+[data-testid="playlist-edit-details-save-button"] {
+    height: 32px !important;
+    min-block-size: 32px !important;
+    transform: none !important;
+}
+
+[data-testid="playlist-edit-details-save-button"] > span {
+    height: 32px !important;
+    min-block-size: 32px !important;
+    padding: 0 16px !important;
+    display: inline-flex !important;
+    align-items: center;
+    border: 1px solid rgba(240, 246, 252, 0.1);
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-button) !important;
+    color: var(--spice-button-text) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    transform: none !important;
+}
+
+[data-testid="playlist-edit-details-save-button"]:hover > span {
+    background-color: var(--spice-button-active) !important;
+}
