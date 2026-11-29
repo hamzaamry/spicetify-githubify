@@ -2170,15 +2170,20 @@ aside[aria-label="Connect to a device"] [data-testid="device-picker-troubleshoot
 
 [style*="--cinema-mode-bg-color-from"] .cover-art {
     box-shadow: 0 0 0 1px var(--spice-border) !important;
+    /* Spotify sizes the cover at 58vh for a view with nothing under it; leave room for the caption
+       so it doesn't run onto the panels below in tall windows */
+    --cinema-media-height: 48vh !important;
 }
 
-/* Caption (added by theme.js) under the cover */
+/* Caption (added by theme.js) above the cover */
 [style*="--cinema-mode-bg-color-from"] > div:last-child {
     flex-direction: column !important;
     gap: 16px;
 }
 
+/* Above the cover, like the repo headers: below it, it ran into the panels Spotify peeks in at the bottom */
 .gh-fs-caption {
+    order: -1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2251,4 +2256,20 @@ div:has(> div > button[aria-label="Show artwork"]) button[class*="legacy-button-
 div:has(> div > button[aria-label="Show artwork"]) button[class*="legacy-button-tertiary"] svg {
     width: 16px !important;
     height: 16px !important;
+}
+
+/* Search box shortcut hint ("Ctrl L"): Spotify fades it in on a grey band meant for its grey input;
+   ours is the page colour, so drop the band and draw GitHub's <kbd> keys */
+.main-globalNav-searchInputKBDWrapper {
+    background: none !important;
+}
+
+.main-globalNav-searchInputKBDWrapper kbd {
+    padding: 0 5px !important;
+    font: 11px/18px ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    color: var(--spice-subtext) !important;
+    background-color: var(--spice-main-elevated) !important;
+    border: var(--gh-border) !important;
+    border-radius: var(--gh-radius) !important;
+    box-shadow: inset 0 -1px 0 var(--spice-border) !important;
 }
