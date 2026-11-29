@@ -1919,3 +1919,107 @@ aside[aria-label="Connect to a device"] [data-testid="device-picker-troubleshoot
 .Root__main-view [style*="--background-base"]:has(+ .contentSpacing)::after {
     display: none !important;
 }
+
+/* ---------- Home big cards ("Made for you", "Similar to your interests"): GitHub box ---------- */
+
+/* Spotify tints the card, its fades and the cover placeholder from the artwork via --background-color */
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer),
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) [style*="--background-base-high-contrast"] {
+    --background-base-high-contrast: var(--spice-main-elevated) !important;
+    --text-subdued: var(--spice-subtext) !important;
+    --essential-subdued: var(--spice-subtext) !important;
+}
+
+/* Its fade layer blends in oklch toward transparent black, which drifts warm; the card is flat, so drop it */
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) [style*="--background-base-high-contrast"] {
+    background-image: none !important;
+}
+
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) {
+    --background-color: var(--spice-main-elevated) !important;
+    border: var(--gh-border);
+    border-radius: var(--gh-radius) !important;
+    overflow: hidden;
+}
+
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) .main-cardImage-imageWrapper {
+    --card-color: var(--spice-main-elevated) !important;
+    box-shadow: 0 0 0 1px var(--spice-border) !important;
+}
+
+/* Title: blue like the other cards, without the section-heading divider */
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) header h2 {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    width: auto !important;
+    color: var(--spice-accent) !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+}
+
+/* Play: green GitHub button with a label */
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) footer .main-playButton-PlayButton,
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) footer .main-playButton-PlayButton button {
+    width: auto !important;
+    height: auto !important;
+}
+
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) footer .main-playButton-PlayButton button > span {
+    width: auto !important;
+    height: 32px !important;
+    inline-size: auto !important;
+    block-size: 32px !important;
+    min-block-size: 32px !important;
+    padding: 0 14px 0 10px !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(240, 246, 252, 0.1);
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-button) !important;
+    color: var(--spice-button-text) !important;
+}
+
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) footer .main-playButton-PlayButton svg {
+    width: 16px !important;
+    height: 16px !important;
+    fill: currentColor !important;
+}
+
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) footer .main-playButton-PlayButton button > span::after {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) footer button[aria-label^="Play"] > span::after {
+    content: "Play";
+}
+
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) footer button[aria-label^="Pause"] > span::after {
+    content: "Pause";
+}
+
+/* More, Save and Preview: GitHub grey buttons */
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) footer button[data-encore-id="buttonTertiary"],
+.Root__main-view [data-testid="big-card-toggle-preview-button"] {
+    height: 32px !important;
+    min-height: 32px !important;
+    min-width: 32px !important;
+    padding: 0 8px !important;
+    border: var(--gh-border) !important;
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-highlight) !important;
+    color: var(--spice-text) !important;
+    align-self: center;
+}
+
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) footer button[data-encore-id="buttonTertiary"] svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.Root__main-view [data-encore-id="box"][style*="--background-color"]:has(> header):has(> footer) footer button[data-encore-id="buttonTertiary"] > span {
+    width: 16px !important;
+    height: 16px !important;
+}
