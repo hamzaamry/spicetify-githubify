@@ -391,12 +391,26 @@ body,
     border-radius: var(--gh-radius-small) !important;
 }
 
-[class*="-legacy-tooltip"],
-[role="tooltip"] {
-    background-color: var(--spice-main-elevated) !important;
+/* Tooltips: GitHub's (small 12px label on the grey tooltip background, 6px corners, no border).
+   [role="tooltip"] is only the label; the box around it, with the padding and shadow, is its parent. */
+:has(> [role="tooltip"]),
+[class*="-legacy-tooltip"] {
+    background-color: var(--spice-border) !important;
     color: var(--spice-text) !important;
-    border: var(--gh-border);
+    border: 0 !important;
     border-radius: var(--gh-radius) !important;
+    padding: 6px 8px !important;
+    box-shadow: 0 8px 24px rgba(var(--spice-rgb-shadow), 0.4) !important;
+}
+
+[role="tooltip"],
+[role="tooltip"] * {
+    background-color: transparent !important;
+    border: 0 !important;
+    color: var(--spice-text) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 18px !important;
 }
 
 /* ---------- Scrollbars ---------- */
