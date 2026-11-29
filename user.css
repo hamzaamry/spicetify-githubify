@@ -1737,11 +1737,19 @@ aside[aria-label="Queue"] ul[role="treegrid"] > div + div {
     border-top: var(--gh-border);
 }
 
-/* The Jam invite between the two panels */
-aside[aria-label="Queue"] [role="tabpanel"] > div > div:not(:has(ul[role="treegrid"])) {
+/* The Jam invite between the two panels, and the controls of a running Jam */
+aside[aria-label="Queue"] [role="tabpanel"] div:has(> div > button[aria-label="Close"]),
+aside[aria-label="Queue"] [role="tabpanel"] div:has(> div > button[aria-label="In this Jam"]) {
     background-color: var(--spice-main) !important;
     border: var(--gh-border);
     border-radius: var(--gh-radius) !important;
+}
+
+aside[aria-label="Queue"] [role="tabpanel"] div:has(> div > button[aria-label="In this Jam"]) {
+    padding: 12px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 /* Connect: the current device and "other devices" as panels; the current device gets the blue playing bar */
