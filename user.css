@@ -2397,3 +2397,66 @@ div:has(> div > button[aria-label="Show artwork"]) button[class*="legacy-button-
 .Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) .main-playButton-PlayButton button[aria-label^="Pause"] > span::after {
     content: "Pause";
 }
+
+/* ---------- Listening activity (friends) sidebar: Jam invite box, friends as one bordered GitHub list ---------- */
+/* One ul: the first li is the Jam invite (has a Close button), the rest are friends; classes are hashed */
+
+/* Spotify spaces every item 24px apart; friends sit flush so their borders join */
+aside[aria-label="Listening activity"] ul:has(> li) {
+    gap: 0 !important;
+}
+
+aside[aria-label="Listening activity"] ul > li:has(button[aria-label="Close"]) {
+    margin-bottom: 16px !important;
+}
+
+aside[aria-label="Listening activity"] ul > li:has(button[aria-label="Close"]) > div {
+    background-color: var(--spice-main) !important;
+    border: var(--gh-border);
+    border-radius: var(--gh-radius) !important;
+}
+
+/* Friends: per-row borders that read as one box (works with or without the Jam invite above) */
+aside[aria-label="Listening activity"] ul > li:not(:has(button[aria-label="Close"])) {
+    border: var(--gh-border);
+    border-bottom: 0;
+}
+
+aside[aria-label="Listening activity"] ul > li:not(:has(button[aria-label="Close"])):is(:first-child, li:has(button[aria-label="Close"]) + li) {
+    border-top-left-radius: var(--gh-radius);
+    border-top-right-radius: var(--gh-radius);
+}
+
+aside[aria-label="Listening activity"] ul > li:not(:has(button[aria-label="Close"])):last-child {
+    border-bottom: var(--gh-border);
+    border-bottom-left-radius: var(--gh-radius);
+    border-bottom-right-radius: var(--gh-radius);
+}
+
+aside[aria-label="Listening activity"] ul > li:not(:has(button[aria-label="Close"])) > div {
+    padding: 12px !important;
+    gap: 12px;
+}
+
+aside[aria-label="Listening activity"] ul > li:not(:has(button[aria-label="Close"])):hover {
+    background-color: var(--spice-main-elevated);
+}
+
+/* Avatar: round, with the theme's thin border */
+aside[aria-label="Listening activity"] .main-avatar-image {
+    border-radius: 50% !important;
+    box-shadow: 0 0 0 1px var(--spice-border);
+}
+
+/* Name blue like a GitHub username; time small and muted; track lines muted */
+aside[aria-label="Listening activity"] ul > li p.encore-text-body-small-bold a {
+    color: var(--spice-accent) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+aside[aria-label="Listening activity"] ul > li p.encore-text-marginal,
+aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
+    color: var(--spice-subtext) !important;
+    font-size: 12px !important;
+}
