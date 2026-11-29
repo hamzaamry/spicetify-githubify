@@ -1730,8 +1730,10 @@ aside[aria-label="Queue"] div:has(> ul[role="treegrid"]) > div:first-child h2 {
 }
 
 /* Rows are wrapped in a div in Queue, bare <li> in Recently played */
-aside[aria-label="Queue"] ul[role="treegrid"] > :is(div, li) {
-    padding-inline: 8px;
+/* The row box itself spans the panel, so its hover fills the row edge to edge */
+aside[aria-label="Queue"] ul[role="treegrid"] li > [role="group"] {
+    padding-inline: 16px !important;
+    border-radius: 0 !important;
 }
 
 aside[aria-label="Queue"] ul[role="treegrid"] > :is(div, li) + :is(div, li) {
