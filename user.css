@@ -3209,7 +3209,8 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     border: var(--gh-border) !important;
 }
 
-.marketplace-card__bottom-meta {
+/* Theme cards put their tags in the same box instead; those get GitHub's blue topic labels below */
+.marketplace-card__bottom-meta:not(:has(.marketplace-card__tags-container)) {
     align-self: flex-start;
     width: auto !important;
     padding: 0 7px !important;
@@ -3252,4 +3253,14 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     display: block;
     margin-top: 2px;
     border-top-color: var(--spice-subtext) !important;
+}
+
+.marketplace-card__tag {
+    padding: 0 10px !important;
+    border-radius: 2em !important;
+    background-color: rgba(var(--spice-rgb-accent), 0.1) !important;
+    color: var(--spice-accent) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 22px !important;
 }
