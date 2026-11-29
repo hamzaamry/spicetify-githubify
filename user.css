@@ -2654,3 +2654,60 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     font-weight: 500 !important;
     color: var(--spice-text) !important;
 }
+
+/* ---------- Search "Browse all": bordered repo boxes (small cover, blue name, the tile colour as a dot) ---------- */
+/* Hook: a link (/genre/…, /concerts) > div with an inline background-color (the tile colour) > img + span; classes are hashed.
+   The colour stays only in a 10px dot on the right: a radial gradient in the page colour covers the rest. */
+
+.Root__main-view a > div[style*="background-color"]:has(> img + span) {
+    height: auto !important;
+    padding: 12px 34px 12px 12px !important;
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    border: var(--gh-border);
+    border-radius: var(--gh-radius) !important;
+    background-image: radial-gradient(circle at calc(100% - 17px) 50%, transparent 5px, var(--spice-main) 5.5px) !important;
+    overflow: hidden;
+}
+
+.Root__main-view a:hover > div[style*="background-color"]:has(> img + span) {
+    background-image: radial-gradient(circle at calc(100% - 17px) 50%, transparent 5px, var(--spice-highlight) 5.5px) !important;
+}
+
+.Root__main-view a > div[style*="background-color"]:has(> img + span) > img {
+    position: static !important;
+    order: -1;
+    flex: none;
+    width: 24px !important;
+    height: 24px !important;
+    transform: none !important;
+    box-shadow: 0 0 0 1px var(--spice-border) !important;
+    border-radius: var(--gh-radius-small) !important;
+}
+
+.Root__main-view a > div[style*="background-color"]:has(> img + span) > span {
+    position: static !important;
+    padding: 0 !important;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--spice-accent) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 20px !important;
+}
+
+.Root__main-view a:hover > div[style*="background-color"]:has(> img + span) > span {
+    text-decoration: underline;
+}
+
+/* Spotify spaces its tall tiles 24px apart; the short boxes sit 8px apart (no nested :has, so match img + span directly) */
+.Root__main-view .main-gridContainer-gridContainer:has(> div > a > div[style*="background-color"] > img + span) {
+    row-gap: 8px !important;
+}
+
+.Root__main-view .main-gridContainer-gridContainer:has(> div > a > div[style*="background-color"] > img + span) > div {
+    padding-bottom: 0 !important;
+}
