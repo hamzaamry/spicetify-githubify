@@ -2146,3 +2146,109 @@ aside[aria-label="Connect to a device"] [data-testid="device-picker-troubleshoot
 .main-yourLibraryX-library:has(button[aria-label="Open Your Library"]) [data-encore-id="listRow"] [class*="list-row__header-side"] {
     margin: 0 !important;
 }
+
+/* ---------- Full-screen player: flat GitHub page with a faint glow of the album colour ---------- */
+
+/* Spotify paints the whole view from the artwork (--cinema-mode-bg-color-from/to) and tints the text */
+[style*="--cinema-mode-bg-color-from"] {
+    --text-base: var(--spice-text) !important;
+    --text-subdued: var(--spice-subtext) !important;
+    --essential-base: var(--spice-text) !important;
+    --essential-subdued: var(--spice-subtext) !important;
+}
+
+[style*="--cinema-mode-bg-color-from"] > div:first-child {
+    background: radial-gradient(55% 60% at 50% 42%, color-mix(in srgb, var(--cinema-mode-bg-color-from) 35%, transparent), transparent 75%), var(--spice-main) !important;
+}
+
+/* Cover: thin border, 6px corners, no shadow, like every other cover in the theme */
+[style*="--cinema-mode-bg-color-from"] .cover-art,
+[style*="--cinema-mode-bg-color-from"] .cover-art img {
+    border-radius: var(--gh-radius) !important;
+    box-shadow: none !important;
+}
+
+[style*="--cinema-mode-bg-color-from"] .cover-art {
+    box-shadow: 0 0 0 1px var(--spice-border) !important;
+}
+
+/* Caption (added by theme.js) under the cover */
+[style*="--cinema-mode-bg-color-from"] > div:last-child {
+    flex-direction: column !important;
+    gap: 16px;
+}
+
+.gh-fs-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    max-width: 80%;
+}
+
+.gh-fs-title {
+    font-size: 20px;
+    line-height: 30px;
+    color: var(--spice-subtext);
+}
+
+.gh-fs-title strong {
+    color: var(--spice-text);
+    font-weight: 600;
+}
+
+.gh-fs-owner {
+    color: var(--spice-accent) !important;
+    cursor: pointer;
+}
+
+.gh-fs-labels {
+    display: flex;
+    gap: 8px;
+}
+
+.gh-fs-label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    padding: 0 7px;
+    border: var(--gh-border);
+    border-radius: 2em;
+    color: var(--spice-subtext);
+}
+
+.gh-fs-label--blue {
+    color: var(--spice-accent) !important;
+    border-color: rgba(var(--spice-rgb-accent), 0.4);
+    cursor: pointer;
+}
+
+.gh-fs-owner:hover,
+.gh-fs-label--blue:hover {
+    text-decoration: underline;
+}
+
+/* Top-right buttons: GitHub grey icon buttons */
+div:has(> div > button[aria-label="Show artwork"]) button[class*="legacy-button-tertiary"] {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-block-size: 32px !important;
+    padding: 0 !important;
+    display: inline-grid !important;
+    place-items: center;
+    border: var(--gh-border) !important;
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-highlight) !important;
+    color: var(--spice-text) !important;
+}
+
+div:has(> div > button[aria-label="Show artwork"]) button[class*="legacy-button-tertiary"]:hover {
+    background-color: var(--spice-highlight-elevated) !important;
+}
+
+div:has(> div > button[aria-label="Show artwork"]) button[class*="legacy-button-tertiary"] svg {
+    width: 16px !important;
+    height: 16px !important;
+}

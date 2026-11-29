@@ -211,12 +211,55 @@
         });
     }
 
+    // Full-screen player: "Artist / Track" and album + length labels under the cover (Spotify shows none there)
+    function fullscreenCaption() {
+        const cover = document.querySelector("[style*='--cinema-mode-bg-color-from'] .cover-art");
+        const column = cover?.parentElement?.parentElement;
+        const item = Spicetify.Player.data?.item;
+        if (!column || !item) return;
+        const key = item.uri;
+        let cap = column.querySelector(":scope > .gh-fs-caption");
+        if (cap?.dataset.uri === key) return;
+        if (!cap) {
+            cap = document.createElement("div");
+            cap.className = "gh-fs-caption";
+            column.append(cap);
+        }
+        cap.dataset.uri = key;
+        const link = (text, uri, cls) => {
+            const a = document.createElement("a");
+            a.textContent = text;
+            a.className = cls;
+            a.addEventListener("click", () => Spicetify.Platform.History.push("/" + uri.split(":").slice(1).join("/")));
+            return a;
+        };
+        const title = document.createElement("div");
+        title.className = "gh-fs-title";
+        const artist = item.artists?.[0];
+        if (artist) title.append(link(artist.name, artist.uri, "gh-fs-owner"), " / ");
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+        title.append(name);
+        const labels = document.createElement("div");
+        labels.className = "gh-fs-labels";
+        if (item.album?.name) labels.append(link(item.album.name, item.album.uri, "gh-fs-label gh-fs-label--blue"));
+        const ms = item.duration?.milliseconds;
+        if (ms) {
+            const len = document.createElement("span");
+            len.className = "gh-fs-label";
+            len.textContent = `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
+            labels.append(len);
+        }
+        cap.replaceChildren(title, labels);
+    }
+
     let queued = false;
     function update() {
         queued = false;
         document.querySelectorAll(".main-entityHeader-container").forEach(buildHeader);
         labelSearch();
         updateLibrary();
+        fullscreenCaption();
         // Search result tags ("Song", "Artist"…): mark the type so CSS can colour Artist like a GitHub label
         document.querySelectorAll("[data-encore-id='tag']").forEach((tag) => {
             const type = tag.textContent.trim().toLowerCase();
