@@ -253,6 +253,37 @@
         cap.replaceChildren(title, labels);
     }
 
+    // Lyrics: with the code-view lines (22px instead of ~64px) Spotify's own auto-scroll stops following
+    // the current line, so follow it here. Line states only have hashed classes: passed lines share one,
+    // upcoming lines another, so the current line is the one holding a class no other line has.
+    // Manual scrolling (wheel, touch, keys) pauses the follow for 4s.
+    let lyricsLine = null;
+    let lyricsPausedUntil = 0;
+    ["wheel", "touchmove", "keydown"].forEach((type) =>
+        document.addEventListener(type, (e) => {
+            if (e.target.closest?.(".Root__main-view")) lyricsPausedUntil = Date.now() + 4000;
+        }, { passive: true, capture: true })
+    );
+    function followLyrics() {
+        const root = document.querySelector("[style*='--lyrics-color-active']");
+        if (!root) return void (lyricsLine = null);
+        const lines = [...root.querySelectorAll("div[dir='auto']")];
+        const count = {};
+        lines.forEach((l) => l.classList.forEach((c) => (count[c] = (count[c] || 0) + 1)));
+        const current = lines.find((l) => [...l.classList].some((c) => count[c] === 1));
+        if (!current || current === lyricsLine) return;
+        lyricsLine = current;
+        if (Date.now() < lyricsPausedUntil) return;
+        let scroller = root.parentElement;
+        while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+        if (!scroller) return;
+        const top = current.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+        scroller.scrollTo({ top: top - scroller.clientHeight / 3, behavior: "smooth" });
+    }
+    // ponytail: polls every 250ms (cheap: one querySelector when lyrics aren't open); a class-attribute
+    // MutationObserver on the lyrics wrapper if this ever shows up in a profile
+    setInterval(followLyrics, 250);
+
     let queued = false;
     function update() {
         queued = false;
