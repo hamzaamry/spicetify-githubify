@@ -1610,3 +1610,40 @@ main > div:has(> [data-testid="home-page"]) > div:first-child {
     width: 16px !important;
     height: 16px !important;
 }
+
+/* ---------- Search results as one bordered GitHub list, top result under a header bar ---------- */
+
+.Root__main-view [role="grid"][aria-label="Search results"] {
+    border: var(--gh-border);
+    border-radius: var(--gh-radius);
+    overflow: hidden;
+}
+
+[aria-label="Search results"] > [role="row"] + [role="row"] {
+    border-top: var(--gh-border);
+}
+
+[aria-label="Search results"] > [role="row"] [data-encore-id="listRow"] {
+    border-radius: 0 !important;
+}
+
+/* The top result is the one tinted row */
+[aria-label="Search results"] > [role="row"]:has([class*="legacy-box--tinted"])::before {
+    content: "Top result";
+    display: block;
+    padding: 8px 16px;
+    background-color: var(--spice-main-elevated);
+    border-bottom: var(--gh-border);
+    color: var(--spice-text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+[aria-label="Search results"] [data-encore-id="listRow"][class*="legacy-box--tinted"] {
+    background-color: transparent !important;
+}
+
+[aria-label="Search results"] [data-encore-id="listRow"][class*="legacy-box--tinted"]:hover {
+    background-color: var(--spice-highlight) !important;
+}
