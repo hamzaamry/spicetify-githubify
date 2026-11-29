@@ -1457,6 +1457,35 @@ body,
     height: 100% !important;
 }
 
+/* Playlist cards with an update badge ("24h · 1 song added") use a square entity image with the art
+   inset and a small collage on top; give them the same 16:9 bordered cover as the other cards */
+[data-testid="home-page"] section:not([aria-label^="Made For"]) [data-encore-id="card"] .main-card-imageContainer > div:has(> .x-entityImage-imageContainer) {
+    aspect-ratio: 16 / 9 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: hidden;
+    border-radius: var(--gh-radius-small);
+    box-shadow: 0 0 0 1px var(--spice-border);
+}
+
+[data-testid="home-page"] section:not([aria-label^="Made For"]) [data-encore-id="card"] .main-card-imageContainer > div > .x-entityImage-imageContainer:first-child {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+}
+
+[data-testid="home-page"] section:not([aria-label^="Made For"]) [data-encore-id="card"] .main-card-imageContainer > div > .x-entityImage-imageContainer:first-child img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 0 !important;
+}
+
+[data-testid="home-page"] section:not([aria-label^="Made For"]) [data-encore-id="card"] .main-card-imageContainer .x-entityImage-imageContainer + .x-entityImage-imageContainer {
+    display: none !important;
+}
+
 [data-testid="home-page"] [data-encore-id="card"] [data-encore-id="cardTitle"],
 [data-testid="home-page"] [data-encore-id="card"] [data-encore-id="cardTitle"] * {
     font-size: 13px !important;
