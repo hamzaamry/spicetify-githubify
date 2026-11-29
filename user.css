@@ -2273,3 +2273,127 @@ div:has(> div > button[aria-label="Show artwork"]) button[class*="legacy-button-
     border-radius: var(--gh-radius) !important;
     box-shadow: inset 0 -1px 0 var(--spice-border) !important;
 }
+
+/* ---------- What's New: GitHub releases feed (one bordered list, blue titles, GitHub buttons) ---------- */
+/* The page is a section holding the header, the tabs and a ul[role=treegrid] of listRows; classes are hashed */
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) h1 {
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    line-height: 36px !important;
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) > ul[role="treegrid"] {
+    border: var(--gh-border);
+    border-radius: var(--gh-radius);
+    overflow: hidden;
+    margin-top: 16px !important;
+    padding-top: 0 !important; /* Spotify's 48px gap above the rows would sit inside the border */
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) > ul[role="treegrid"] > div > div + div {
+    border-top: var(--gh-border);
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRow"] {
+    padding: 16px !important;
+    border-radius: 0 !important;
+    min-height: 0 !important;
+}
+
+/* Cover: 64px with the theme's thin border */
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRow"] .x-entityImage-imageContainer,
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRow"] .x-entityImage-imageContainer img {
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: var(--gh-radius-small) !important;
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRow"] .x-entityImage-imageContainer {
+    box-shadow: 0 0 0 1px var(--spice-border) !important;
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRow"] [class*="list-row__header-side"],
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRow"] [class*="list-row__header-side"] > div,
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRow"] [class*="list-row__header-side"] > div > div {
+    width: 64px !important;
+    height: 64px !important;
+}
+
+/* Title: blue release name; artist muted; "Single · 2 days ago" small and muted */
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRowTitle"],
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRowTitle"] a {
+    color: var(--spice-accent) !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRowSubtitle"] a {
+    color: var(--spice-subtext) !important;
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [class*="list-row__bottom"] > span,
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [class*="list-row__bottom"] > span * {
+    font-size: 12px !important;
+    line-height: 18px !important;
+    color: var(--spice-subtext) !important;
+}
+
+/* Save, Download, More: GitHub grey icon buttons */
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRow"] button[data-encore-id="buttonTertiary"] {
+    width: 32px !important;
+    height: 32px !important;
+    min-block-size: 32px !important;
+    padding: 0 !important;
+    display: inline-grid !important;
+    place-items: center;
+    border: var(--gh-border) !important;
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-highlight) !important;
+    color: var(--spice-text) !important;
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) [data-encore-id="listRow"] button[data-encore-id="buttonTertiary"] svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* Play: green GitHub button with a label */
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) .main-playButton-PlayButton,
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) .main-playButton-PlayButton button {
+    width: auto !important;
+    height: auto !important;
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) .main-playButton-PlayButton button > span {
+    width: auto !important;
+    height: 32px !important;
+    inline-size: auto !important;
+    block-size: 32px !important;
+    padding: 0 14px 0 10px !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(240, 246, 252, 0.1);
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-button) !important;
+    color: var(--spice-button-text) !important;
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) .main-playButton-PlayButton svg {
+    fill: currentColor !important;
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) .main-playButton-PlayButton button > span::after {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) .main-playButton-PlayButton button[aria-label^="Play"] > span::after {
+    content: "Play";
+}
+
+.Root__main-view section:has(> ul[role="treegrid"] [data-encore-id="listRow"]) .main-playButton-PlayButton button[aria-label^="Pause"] > span::after {
+    content: "Pause";
+}
