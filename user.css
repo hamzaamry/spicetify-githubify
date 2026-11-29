@@ -2460,3 +2460,50 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     color: var(--spice-subtext) !important;
     font-size: 12px !important;
 }
+
+/* ---------- Recents (listening history): each day as one bordered GitHub list ---------- */
+/* Hook: each day's list is [role=grid] aria-label="Recents from <day>"; classes are hashed */
+
+.Root__main-view section:has([role="grid"][aria-label^="Recents from"]) h1 {
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    line-height: 36px !important;
+}
+
+/* Day headings sit right on top of their box, so they don't need their own divider */
+.Root__main-view div:has(> h2 + div > [role="grid"][aria-label^="Recents from"]) > h2 {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+/* Spotify pulls the list 8px left to line its covers up with the heading; inside a border that overflows */
+.Root__main-view div:has(> [role="grid"][aria-label^="Recents from"]) {
+    margin-left: 0 !important;
+    padding-top: 8px !important;
+}
+
+.Root__main-view [role="grid"][aria-label^="Recents from"] {
+    border: var(--gh-border);
+    border-radius: var(--gh-radius);
+    overflow: hidden;
+}
+
+.Root__main-view [role="grid"][aria-label^="Recents from"] > div + div {
+    border-top: var(--gh-border);
+}
+
+.Root__main-view [role="grid"][aria-label^="Recents from"] [data-encore-id="listRow"] {
+    border-radius: 0 !important;
+    padding: 8px 12px !important;
+}
+
+.Root__main-view [role="grid"][aria-label^="Recents from"] .x-entityImage-imageContainer {
+    box-shadow: 0 0 0 1px var(--spice-border);
+}
+
+.Root__main-view [role="grid"][aria-label^="Recents from"] [data-encore-id="listRowTitle"] {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
