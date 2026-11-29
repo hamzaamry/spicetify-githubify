@@ -1642,6 +1642,12 @@ main > div:has(> [data-testid="home-page"]) > div:first-child {
 
 [aria-label="Search results"] [data-encore-id="listRow"][class*="legacy-box--tinted"] {
     background-color: transparent !important;
+    /* same cover / title positions as the rows below (Spotify gives this one 16px padding, 24px gap) */
+    padding-inline: 12px !important;
+    column-gap: 12px !important;
+    --box-padding-inline-start: 12px !important;
+    --box-padding-inline-end: 12px !important;
+    margin-bottom: 0 !important;
 }
 
 [aria-label="Search results"] [data-encore-id="listRow"][class*="legacy-box--tinted"]:hover {
