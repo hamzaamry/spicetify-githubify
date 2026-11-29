@@ -1593,22 +1593,44 @@ main > div:has(> [data-testid="home-page"]) > div:first-child {
     line-height: 18px !important;
 }
 
-/* Search top result: the 48px play button becomes a 32px GitHub button */
+/* Search top result: the 48px round play button becomes a green GitHub "Play" button */
 [aria-label="Search results"] [data-testid="play-button"] .main-playButton-PlayButton button,
 [aria-label="Search results"] [data-testid="play-button"] .main-playButton-PlayButton button > span {
-    width: 32px !important;
+    width: auto !important;
     height: 32px !important;
-    min-width: 32px !important;
+    inline-size: auto !important;
+    block-size: 32px !important;
+    min-width: 0 !important;
     min-height: 32px !important;
     min-block-size: 32px !important;
-    min-inline-size: 32px !important;
-    padding: 0 !important;
+    min-inline-size: 0 !important;
     border-radius: var(--gh-radius) !important;
+}
+
+[aria-label="Search results"] [data-testid="play-button"] .main-playButton-PlayButton button > span {
+    padding: 0 14px 0 10px !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
 }
 
 [aria-label="Search results"] [data-testid="play-button"] .main-playButton-PlayButton svg {
     width: 16px !important;
     height: 16px !important;
+}
+
+[aria-label="Search results"] [data-testid="play-button"] .main-playButton-PlayButton button > span::after {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+[aria-label="Search results"] [data-testid="play-button"] button[aria-label^="Play"] > span::after {
+    content: "Play";
+}
+
+[aria-label="Search results"] [data-testid="play-button"] button[aria-label^="Pause"] > span::after {
+    content: "Pause";
 }
 
 /* ---------- Search results as one bordered GitHub list, top result under a header bar ---------- */
