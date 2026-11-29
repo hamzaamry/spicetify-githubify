@@ -1675,3 +1675,8 @@ main > div:has(> [data-testid="home-page"]) > div:first-child {
 [aria-label="Search results"] [data-encore-id="listRow"][class*="legacy-box--tinted"]:hover {
     background-color: var(--spice-highlight) !important;
 }
+
+/* Card grids (search tabs, "Show all" pages): the bordered cards need a gap between rows, like the columns */
+.main-gridContainer-gridContainer {
+    row-gap: 12px !important;
+}
