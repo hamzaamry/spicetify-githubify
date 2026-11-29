@@ -401,7 +401,8 @@ body,
 
 /* Tooltips: GitHub's (small 12px label on the grey tooltip background, 6px corners, no border).
    [role="tooltip"] is only the label; the box around it, with the padding and shadow, is its parent. */
-:has(> [role="tooltip"]),
+/* ponytail: scoped to div > span so the browser doesn't test :has() on every element; widen if Spotify changes the tags */
+div:has(> span[role="tooltip"]),
 [class*="-legacy-tooltip"] {
     background-color: var(--spice-border) !important;
     color: var(--spice-text) !important;
