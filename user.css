@@ -2507,3 +2507,150 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     font-size: 14px !important;
     font-weight: 600 !important;
 }
+
+/* ---------- Podcast episodes: a GitHub releases list (one bordered list, blue titles, green Play) ---------- */
+/* Hook: div[data-testid=show-all-episode-list] holds the two sort dropdowns and a ul[role=treegrid] of listRows */
+
+[data-testid="show-all-episode-list"] > ul[role="treegrid"] {
+    border: var(--gh-border);
+    border-radius: var(--gh-radius);
+    overflow: hidden;
+}
+
+/* Spotify's own dividers go; rows get ours */
+[data-testid="show-all-episode-list"] li[role="row"] hr {
+    display: none !important;
+}
+
+[data-testid="show-all-episode-list"] li[role="row"] + li[role="row"] {
+    border-top: var(--gh-border);
+}
+
+[data-testid="show-all-episode-list"] [data-encore-id="listRow"] {
+    padding: 12px 16px !important;
+    border-radius: 0 !important;
+    min-height: 0 !important;
+}
+
+/* Cover: 40px square with the theme's thin border, no play overlay.
+   Spotify forces video thumbnails to 176x99 with three classes and !important, hence the long selectors */
+[data-testid="show-all-episode-list"] [data-encore-id="listRow"] [class*="list-row__header-side"],
+[data-testid="show-all-episode-list"] [data-encore-id="listRow"] [class*="list-row__header-side"] > div,
+[data-testid="show-all-episode-list"] [data-encore-id="listRow"] [class*="list-row__header-side"] > div > div,
+[data-testid="show-all-episode-list"] [data-encore-id="listRow"] [class*="list-row__header-side"] .x-entityImage-imageContainer,
+[data-testid="show-all-episode-list"] [data-encore-id="listRow"] [class*="list-row__header-side"] img {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 0 !important;
+}
+
+[data-testid="show-all-episode-list"] [data-encore-id="listRow"] [class*="list-row__header-side"] .x-entityImage-imageContainer {
+    border-radius: var(--gh-radius-small) !important;
+    box-shadow: 0 0 0 1px var(--spice-border) !important;
+    overflow: hidden;
+}
+
+[data-testid="show-all-episode-list"] [data-encore-id="listRow"] [class*="list-row__header-side"] img {
+    object-fit: cover;
+}
+
+[data-testid="show-all-episode-list"] [data-encore-id="listRow"] [class*="list-row__header-side"] .main-playButton-PlayButton {
+    display: none !important;
+}
+
+/* Title blue, everything under it small and muted */
+[data-testid="show-all-episode-list"] [data-encore-id="listRowTitle"],
+[data-testid="show-all-episode-list"] [data-encore-id="listRowTitle"] a {
+    color: var(--spice-accent) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="show-all-episode-list"] [data-encore-id="listRowSubtitle"] *,
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] p,
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] p * {
+    font-size: 12px !important;
+    line-height: 18px !important;
+    color: var(--spice-subtext) !important;
+}
+
+/* Save, Download, Share, More: GitHub grey icon buttons */
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] button[data-encore-id="buttonTertiary"] {
+    width: 28px !important;
+    height: 28px !important;
+    min-block-size: 28px !important;
+    padding: 0 !important;
+    display: inline-grid !important;
+    place-items: center;
+    border: var(--gh-border) !important;
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-highlight) !important;
+    color: var(--spice-text) !important;
+}
+
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] button[data-encore-id="buttonTertiary"] svg,
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] button[data-encore-id="buttonTertiary"] > span {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* Play: the white square becomes the green GitHub "Play" button */
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] .main-playButton-PlayButton,
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] .main-playButton-PlayButton > div,
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] div:has(> .main-playButton-PlayButton),
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] .main-playButton-PlayButton button {
+    width: auto !important;
+    height: auto !important;
+}
+
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] .main-playButton-PlayButton button > span {
+    width: auto !important;
+    height: 28px !important;
+    inline-size: auto !important;
+    block-size: 28px !important;
+    padding: 0 12px 0 10px !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(240, 246, 252, 0.1);
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-button) !important;
+    color: var(--spice-button-text) !important;
+}
+
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] .main-playButton-PlayButton svg {
+    fill: currentColor !important;
+    width: 14px !important;
+    height: 14px !important;
+}
+
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] .main-playButton-PlayButton button > span::after {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] .main-playButton-PlayButton button[aria-label^="Play"] > span::after {
+    content: "Play";
+}
+
+[data-testid="show-all-episode-list"] [class*="list-row__bottom"] .main-playButton-PlayButton button[aria-label^="Pause"] > span::after {
+    content: "Pause";
+}
+
+/* "All Episodes" and "Newest to Oldest": GitHub grey buttons with a ▾ */
+[data-testid="show-all-episode-list"] .x-sortBox-sortDropdown {
+    height: 32px !important;
+    padding: 0 10px 0 12px !important;
+    gap: 6px;
+    border: var(--gh-border) !important;
+    border-radius: var(--gh-radius) !important;
+    background-color: var(--spice-highlight) !important;
+    color: var(--spice-text) !important;
+}
+
+[data-testid="show-all-episode-list"] .x-sortBox-sortDropdown > span {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: var(--spice-text) !important;
+}
