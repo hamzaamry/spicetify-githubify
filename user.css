@@ -1032,14 +1032,17 @@ body,
 .Root__main-view [class*="legacy-list-row__header"] [class*="legacy-list-row__slot"] a,
 .Root__main-view [class*="legacy-list-row__header"] [class*="legacy-list-row__slot"] a *,
 [data-testid="artist-page"] div:has(> .main-trackList-trackList) ~ button,
-[data-testid="artist-page"] div:has(> .main-trackList-trackList) ~ button * {
+[data-testid="artist-page"] div:has(> .main-trackList-trackList) ~ button *,
+.main-nowPlayingView-sectionHeader > button,
+.main-nowPlayingView-sectionHeader > button * {
     color: var(--spice-accent) !important;
     font-weight: 400 !important;
     font-size: 14px !important;
 }
 
 .Root__main-view [class*="legacy-list-row__header"] [class*="legacy-list-row__slot"] a:hover *,
-[data-testid="artist-page"] div:has(> .main-trackList-trackList) ~ button:hover * {
+[data-testid="artist-page"] div:has(> .main-trackList-trackList) ~ button:hover *,
+.main-nowPlayingView-sectionHeader > button:hover * {
     text-decoration: underline;
 }
 
@@ -1679,4 +1682,119 @@ main > div:has(> [data-testid="home-page"]) > div:first-child {
 /* Card grids (search tabs, "Show all" pages): the bordered cards need a gap between rows, like the columns */
 .main-gridContainer-gridContainer {
     row-gap: 12px !important;
+}
+
+/* ---------- Right sidebar (Now Playing): each section as a GitHub panel with a header bar ---------- */
+
+.main-nowPlayingView-section {
+    background-color: var(--spice-main) !important;
+    border: var(--gh-border);
+    border-radius: var(--gh-radius) !important;
+    overflow: hidden;
+}
+
+/* The section has 16px padding; the header cancels it to span the panel */
+.main-nowPlayingView-section > .main-nowPlayingView-sectionHeader {
+    margin: -16px -16px 8px !important;
+    padding: 4px 8px 4px 16px !important;
+    min-height: 40px;
+    background-color: var(--spice-main-elevated);
+    border-bottom: var(--gh-border);
+}
+
+.main-nowPlayingView-sectionHeader h2,
+.main-nowPlayingView-sectionHeaderText {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Queue ("Now playing", "Next up"): same panels. Spotify's classes here are hashed, so match by structure. */
+aside[aria-label="Queue"] div:has(> ul[role="treegrid"]) {
+    border: var(--gh-border);
+    border-radius: var(--gh-radius);
+    overflow: hidden;
+}
+
+aside[aria-label="Queue"] div:has(> ul[role="treegrid"]) > div:first-child {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 4px 16px;
+    background-color: var(--spice-main-elevated);
+    border-bottom: var(--gh-border);
+}
+
+aside[aria-label="Queue"] div:has(> ul[role="treegrid"]) > div:first-child h2 {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+aside[aria-label="Queue"] ul[role="treegrid"] > div {
+    padding-inline: 8px;
+}
+
+aside[aria-label="Queue"] ul[role="treegrid"] > div + div {
+    border-top: var(--gh-border);
+}
+
+/* The Jam invite between the two panels */
+aside[aria-label="Queue"] [role="tabpanel"] > div > div:not(:has(ul[role="treegrid"])) {
+    background-color: var(--spice-main) !important;
+    border: var(--gh-border);
+    border-radius: var(--gh-radius) !important;
+}
+
+/* Connect: the current device and "other devices" as panels; the current device gets the blue playing bar */
+aside[aria-label="Connect to a device"] [role="group"][aria-label="Current device"],
+aside[aria-label="Connect to a device"] div:has(> [data-testid="device-picker-section-heading"]) {
+    background-color: var(--spice-main) !important;
+    border: var(--gh-border);
+    border-radius: var(--gh-radius) !important;
+    overflow: hidden;
+    padding: 0 !important;
+    gap: 0 !important;
+}
+
+aside[aria-label="Connect to a device"] [aria-label="Current device"] > [data-testid="device-picker-row-sidepanel"] {
+    box-shadow: inset 3px 0 0 var(--spice-accent);
+    background-color: rgba(var(--spice-rgb-accent), 0.12) !important;
+    border-radius: 0 !important;
+    padding-inline: 12px !important;
+}
+
+/* "Listen with friends anywhere" + Start a Jam */
+aside[aria-label="Connect to a device"] [aria-label="Current device"] > div:last-child {
+    border-top: var(--gh-border);
+    padding: 8px 12px !important;
+    margin: 0 !important;
+}
+
+aside[aria-label="Connect to a device"] [data-testid="device-picker-section-heading"] {
+    display: flex !important;
+    align-items: center;
+    min-height: 40px;
+    padding: 4px 16px !important;
+    margin: 0 !important;
+    background-color: var(--spice-main-elevated);
+    border-bottom: var(--gh-border);
+}
+
+aside[aria-label="Connect to a device"] [data-testid="device-picker-section-heading"] h2 {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+aside[aria-label="Connect to a device"] [data-testid="device-picker-troubleshooting-list"] {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+aside[aria-label="Connect to a device"] [data-testid="device-picker-troubleshooting-list"] li + li,
+aside[aria-label="Connect to a device"] [data-testid="device-picker-troubleshooting-list"] a {
+    border-top: var(--gh-border);
+}
+
+aside[aria-label="Connect to a device"] [data-testid="device-picker-troubleshooting-list"] [role="group"] {
+    padding-inline: 12px !important;
+    border-radius: 0 !important;
 }
