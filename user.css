@@ -1729,12 +1729,19 @@ aside[aria-label="Queue"] div:has(> ul[role="treegrid"]) > div:first-child h2 {
     font-weight: 600 !important;
 }
 
-aside[aria-label="Queue"] ul[role="treegrid"] > div {
+/* Rows are wrapped in a div in Queue, bare <li> in Recently played */
+aside[aria-label="Queue"] ul[role="treegrid"] > :is(div, li) {
     padding-inline: 8px;
 }
 
-aside[aria-label="Queue"] ul[role="treegrid"] > div + div {
+aside[aria-label="Queue"] ul[role="treegrid"] > :is(div, li) + :is(div, li) {
     border-top: var(--gh-border);
+}
+
+/* Recently played: the list is the panel itself and must not stick out of it */
+aside[aria-label="Queue"] [role="tabpanel"] > ul[role="treegrid"] {
+    margin: 0 !important;
+    width: auto !important;
 }
 
 /* The Jam invite between the two panels, and the controls of a running Jam */
