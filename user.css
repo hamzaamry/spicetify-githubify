@@ -2718,3 +2718,64 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
 .Root__main-view .main-gridContainer-gridContainer:has(> div > a > div[style*="background-color"] > img + span) > div {
     padding-bottom: 0 !important;
 }
+
+/* ---------- "New" menu (Playlist, Mixed Playlist, Blend, Folder, Jam): GitHub's "+ ▾" menu ---------- */
+/* Hook: menu items described by subtitle-global-create-*; classes are hashed */
+
+#context-menu [role="menuitem"][aria-describedby^="subtitle-global-create"] {
+    padding: 0 !important;
+    height: auto !important;
+}
+
+#context-menu [role="menuitem"][aria-describedby^="subtitle-global-create"] [data-encore-id="listRow"] {
+    min-block-size: 0 !important;
+    padding: 6px 8px !important;
+    align-items: flex-start !important;
+    gap: 8px;
+}
+
+/* Icon: 16px, muted, on the title's line instead of in a 48px grey circle */
+#context-menu [role="menuitem"][aria-describedby^="subtitle-global-create"] [class*="list-row__header-side"],
+#context-menu [role="menuitem"][aria-describedby^="subtitle-global-create"] [class*="list-row__header-side"] div {
+    width: 16px !important;
+    height: 20px !important;
+    min-width: 0 !important;
+    background: none !important;
+    border-radius: 0 !important;
+}
+
+#context-menu [role="menuitem"][aria-describedby^="subtitle-global-create"] [class*="list-row__header-side"] svg {
+    width: 16px !important;
+    height: 16px !important;
+    margin-top: 2px;
+    fill: var(--spice-subtext) !important;
+    color: var(--spice-subtext) !important;
+}
+
+#context-menu [role="menuitem"][aria-describedby^="subtitle-global-create"] [data-encore-id="listRowTitle"],
+#context-menu [role="menuitem"][aria-describedby^="subtitle-global-create"] [data-encore-id="listRowTitle"] [data-encore-id="text"]:not([class*="marginal"]) {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+}
+
+#context-menu [role="menuitem"][aria-describedby^="subtitle-global-create"] [data-encore-id="listRowSubtitle"] {
+    font-size: 12px !important;
+    line-height: 18px !important;
+    color: var(--spice-subtext) !important;
+}
+
+/* "Beta": outlined green label */
+#context-menu [role="menuitem"] [data-encore-id="tag"] {
+    background-color: transparent !important;
+    border: 1px solid rgba(var(--spice-rgb-button-active), 0.4);
+    border-radius: 2em !important;
+    padding: 0 6px !important;
+}
+
+#context-menu [role="menuitem"] [data-encore-id="tag"] > span {
+    color: var(--spice-button-active) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 18px !important;
+}
