@@ -1541,12 +1541,12 @@ main > div:has(> [data-testid="home-page"]) > div:first-child {
 /* ---------- Search results: compact rows (40px covers, 14px titles) ---------- */
 
 [aria-label="Search results"] [data-encore-id="listRow"][class*="list-row--has-leading"] {
-    --box-min-block-size: 48px !important;
-    --box-padding-block-start: 4px !important;
-    --box-padding-block-end: 4px !important;
+    --box-min-block-size: 56px !important;
+    --box-padding-block-start: 8px !important;
+    --box-padding-block-end: 8px !important;
     grid-template-rows: auto !important;
-    min-block-size: 48px !important;
-    padding-block: 4px !important;
+    min-block-size: 56px !important;
+    padding-block: 8px !important;
     border-radius: var(--gh-radius) !important;
 }
 
