@@ -3110,3 +3110,142 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     font: inherit !important;
     color: inherit !important;
 }
+
+/* ---------- Marketplace (Spicetify add-on): underlined tabs, small "Sort by" label, grey controls, plain cards ---------- */
+
+.marketplace-tabBar-header {
+    border-bottom: var(--gh-border);
+}
+
+.marketplace-tabBar-headerItemLink {
+    padding: 6px 8px 8px !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    color: var(--spice-text) !important;
+}
+
+.marketplace-tabBar-headerItemLink > span {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+}
+
+.marketplace-tabBar-headerItemLink:hover > span {
+    background-color: var(--spice-highlight);
+    border-radius: var(--gh-radius);
+}
+
+.marketplace-tabBar-headerItemLink.marketplace-tabBar-active {
+    box-shadow: inset 0 -2px 0 var(--spice-tab-underline) !important;
+}
+
+.marketplace-tabBar-headerItemLink.marketplace-tabBar-active > span {
+    font-weight: 600 !important;
+}
+
+.marketplace-header__label {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 20px !important;
+    color: var(--spice-subtext) !important;
+    margin-right: 8px !important;
+}
+
+.marketplace-header {
+    align-items: center !important;
+    margin-bottom: 8px;
+}
+
+.marketplace-header .Dropdown-control,
+.marketplace-header .searchbar-bar,
+.marketplace-header-icon-button {
+    height: 32px !important;
+    min-height: 32px !important;
+    border: var(--gh-border) !important;
+    border-radius: var(--gh-radius) !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+}
+
+.marketplace-header .Dropdown-control,
+.marketplace-header-icon-button {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 0 10px 0 12px !important;
+    background-color: var(--spice-highlight) !important;
+    color: var(--spice-text) !important;
+    font-weight: 500 !important;
+}
+
+.marketplace-header-icon-button {
+    width: 32px !important;
+    padding: 0 !important;
+    justify-content: center;
+}
+
+.marketplace-header .searchbar-bar {
+    padding: 0 12px !important;
+    background-color: var(--spice-main) !important;
+    color: var(--spice-text) !important;
+}
+
+.marketplace-header .searchbar-bar:focus {
+    border-color: var(--spice-accent) !important;
+    box-shadow: inset 0 0 0 1px var(--spice-accent) !important;
+    outline: none !important;
+}
+
+.marketplace-card-type-heading {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: var(--spice-text) !important;
+}
+
+/* Installed cards keep the normal border; "Installed" becomes a green label */
+.marketplace-card--installed {
+    border: var(--gh-border) !important;
+}
+
+.marketplace-card__bottom-meta {
+    align-self: flex-start;
+    width: auto !important;
+    padding: 0 7px !important;
+    border: 1px solid rgba(var(--spice-rgb-button-active), 0.4);
+    border-radius: 2em;
+    color: var(--spice-button-active) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 18px !important;
+}
+
+.marketplace-card .main-cardHeader-text,
+[class*="marketplace-card--"] .main-cardHeader-text {
+    color: var(--spice-accent) !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+[class*="marketplace-card--"] .marketplace-card__author,
+[class*="marketplace-card--"] .main-cardSubHeader-root,
+[class*="marketplace-card--"] .marketplace-card-desc {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 18px !important;
+    color: var(--spice-subtext) !important;
+}
+
+[class*="marketplace-card--"] .marketplace-card-desc:first-of-type {
+    font-size: 14px !important;
+    line-height: 20px !important;
+}
+
+/* The ▾ is absolutely placed for Spotify's taller control; put it after the label */
+.marketplace-header .Dropdown-control {
+    gap: 8px;
+}
+
+.marketplace-header .Dropdown-arrow {
+    position: static !important;
+    display: block;
+    margin-top: 2px;
+    border-top-color: var(--spice-subtext) !important;
+}
