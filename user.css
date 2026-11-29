@@ -3264,3 +3264,16 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     font-weight: 500 !important;
     line-height: 22px !important;
 }
+
+/* Scrolled: the top bar (holding the tabs) fades in to the elevated colour and the sticky "Sort by" row is
+   narrower than the panel with a 12px gap above it, so cards showed through around a two-tone band.
+   Both take the page colour; the row's shadows cover the side padding and the gap. */
+.main-topBar-container:has(.marketplace-tabBar) .main-topBar-background {
+    background-color: var(--spice-main) !important;
+}
+
+.marketplace-header {
+    background-color: var(--spice-main) !important;
+    box-shadow: -24px 0 0 var(--spice-main), 24px 0 0 var(--spice-main),
+        0 -12px 0 var(--spice-main), -24px -12px 0 var(--spice-main), 24px -12px 0 var(--spice-main) !important;
+}
