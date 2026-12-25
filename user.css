@@ -3277,3 +3277,8 @@ aside[aria-label="Listening activity"] ul > li p.encore-text-marginal * {
     box-shadow: -24px 0 0 var(--spice-main), 24px 0 0 var(--spice-main),
         0 -12px 0 var(--spice-main), -24px -12px 0 var(--spice-main), 24px -12px 0 var(--spice-main) !important;
 }
+
+/* Blend invite: Spotify puts margin-top on the inner span, which pushes the
+   label out of the theme's button box. Move it to the button. */
+[data-testid="blend-cta-button"] { margin-top: 16px; }
+[data-testid="blend-cta-button"] > span { margin-top: 0 !important; }
