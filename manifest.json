@@ -1,0 +1,10 @@
+{
+    "name": "GitHubify",
+    "description": "Spotify, dressed as GitHub (Primer). Schemes: dark, dimmed, light, high-contrast.",
+    "preview": "preview.png",
+    "readme": "README.md",
+    "usercss": "user.css",
+    "schemes": "color.ini",
+    "include": ["https://hamzaamry.github.io/spicetify-githubify/theme.js"],
+    "tags": ["dark", "github", "minimal"]
+}
